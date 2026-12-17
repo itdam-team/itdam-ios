@@ -1,0 +1,30 @@
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# 병합 전 공유 로직을 시험할 때 넣는 XCFramework
+Packages/SharedLogic/local/
+
+# Signing (never commit)
+*.p12
+*.cer
+*.mobileprovision
+
+# Firebase config
+GoogleService-Info.plist
+
+# Claude Code
+.claude/
+
+# 화면정의서 참고 문서 (로컬 전용)
+docs/
