@@ -38,6 +38,26 @@ Xcode에서 `iosApp.xcodeproj`를 열어 실행합니다. 공유 로직은 처�
 
 ---
 
+### 🧹 코드 형식
+
+Xcode에 포함된 swift-format을 쓰므로 따로 설치하지 않습니다. 규칙은 [`.swift-format`](./.swift-format)에 있고, 한 줄 최대 140자와 들여쓰기 4칸 외에는 기본값입니다.
+
+**검사**
+
+```bash
+xcrun swift-format lint --strict --recursive iosApp Packages/SharedLogic/Package.swift
+```
+
+**자동 수정**
+
+```bash
+xcrun swift-format format --in-place --recursive iosApp Packages/SharedLogic/Package.swift
+```
+
+타입 이름처럼 자동으로 고쳐지지 않는 항목은 검사 결과를 보고 직접 고칩니다.
+
+---
+
 ### 🔄 공유 로직
 
 원본은 [itdam-android의 `sharedLogic`](https://github.com/itdam-team/itdam-android/tree/develop/sharedLogic) 하나이며, 이 레포에서는 고치지 않습니다.
