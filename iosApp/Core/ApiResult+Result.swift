@@ -7,7 +7,7 @@
 
 import SharedLogic
 
-/// 공유 로직 ApiResult를 Swift Result로 바꾸는 변환, 화면 · ViewModel은 이 변환으로만 결과를 받음
+/// 공유 로직 ApiResult를 Swift Result로 바꾸는 변환, 화면 · ViewModel은 이 변환으로만 결과 수신
 extension ApiResult {
     /// 성공 값을 `type`으로 꺼낸 Result, 성공 값의 타입이 다르면 unknownError
     func toResult<T>(_ type: T.Type) -> Result<T, ApiFailure> {
