@@ -2,8 +2,8 @@
 import PackageDescription
 
 // itdam-android의 GitHub Release(shared-x.y.z) 본문에 있는 두 줄, 버전을 올릴 때 함께 교체
-let version = "0.1.0"
-let checksum = "4542d36f98a3e94b0361f4626b82a28d7ce8efa37170656fc6fe47622db6ebee"
+let version = "0.2.0"
+let checksum = "0de038466d3772fa8fb9192cfed647a1fb517686bcce6b335fdf900d60e19e02"
 
 // 병합 전 공유 로직을 시험할 때만 true, local 폴더의 XCFramework 사용 (커밋하지 않음)
 let useLocal = false
