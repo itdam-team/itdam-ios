@@ -34,7 +34,7 @@
 
 Xcode에서 `iosApp.xcodeproj`를 열어 실행합니다. 공유 로직은 처음 열 때 자동으로 내려받으므로 JDK나 안드로이드 레포가 필요하지 않습니다.
 
-- 최소 iOS 버전: 18.2
+- 최소 iOS 버전: 18.0
 
 ---
 
@@ -45,13 +45,13 @@ Xcode에 포함된 swift-format을 쓰므로 따로 설치하지 않습니다. �
 **검사**
 
 ```bash
-xcrun swift-format lint --strict --recursive iosApp Packages/SharedLogic/Package.swift
+xcrun swift-format lint --strict --recursive iosApp iosAppTests Packages/SharedLogic/Package.swift
 ```
 
 **자동 수정**
 
 ```bash
-xcrun swift-format format --in-place --recursive iosApp Packages/SharedLogic/Package.swift
+xcrun swift-format format --in-place --recursive iosApp iosAppTests Packages/SharedLogic/Package.swift
 ```
 
 타입 이름처럼 자동으로 고쳐지지 않는 항목은 검사 결과를 보고 직접 고칩니다.
