@@ -11,7 +11,8 @@ let useLocal = false
 let frameworkName = "SharedLogic"
 let releaseURL = "https://github.com/itdam-team/itdam-android/releases/download/shared-\(version)"
 
-let sharedLogic: Target = useLocal
+let sharedLogic: Target =
+    useLocal
     ? .binaryTarget(name: frameworkName, path: "local/\(frameworkName).xcframework")
     : .binaryTarget(
         name: frameworkName,
@@ -22,7 +23,7 @@ let sharedLogic: Target = useLocal
 let package = Package(
     name: frameworkName,
     products: [
-        .library(name: frameworkName, targets: [frameworkName]),
+        .library(name: frameworkName, targets: [frameworkName])
     ],
     targets: [sharedLogic]
 )

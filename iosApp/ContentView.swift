@@ -1,5 +1,5 @@
-import SwiftUI
 import SharedLogic
+import SwiftUI
 
 // SharedLogic 연결만 확인하는 최소 화면
 struct ContentView: View {
