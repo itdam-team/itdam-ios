@@ -1,7 +1,11 @@
-TEAM_ID=
+// 개인 개발자 계정의 팀 ID, 팀 계정으로 옮길 때 교체
+TEAM_ID=52AU86437A
 
 PRODUCT_NAME=Itdam
-PRODUCT_BUNDLE_IDENTIFIER=com.itdam.app.Itdam$(TEAM_ID)
+
+// com.itdam.app은 팀 계정에서 쓰도록 남겨 두고, 개인 계정에서는 설정별 번들 ID 사용
+PRODUCT_BUNDLE_IDENTIFIER[config=Debug]=com.itdam.app.debug
+PRODUCT_BUNDLE_IDENTIFIER[config=Release]=com.itdam.app.beta
 
 CURRENT_PROJECT_VERSION=1
 MARKETING_VERSION=1.0
