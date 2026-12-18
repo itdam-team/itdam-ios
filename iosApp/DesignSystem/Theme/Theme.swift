@@ -9,4 +9,6 @@
 enum ItdamTheme {
     static let colors = ItdamColors.light
     static let typography = ItdamTypography()
+    static let radius = ItdamRadius()
+    static let spacing = ItdamSpacing()
 }
