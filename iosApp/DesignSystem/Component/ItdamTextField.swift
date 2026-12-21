@@ -79,6 +79,12 @@ struct ItdamTextField<Trailing: View>: View {
                     .foregroundStyle(ItdamTheme.colors.textDisabled)
                     .accessibilityHidden(true)
             }
+            // lineLimit이 잡아 두는 빈 줄에는 줄 간격이 빠져, 처음 줄 수만큼의 높이를 숨긴 글자로 확보
+            if !singleLine {
+                Text(minLinesSizer)
+                    .itdamTextStyle(ItdamTheme.typography.medium16)
+                    .hidden()
+            }
             TextField("", text: $value, axis: singleLine ? .horizontal : .vertical)
                 .lineLimit(minLines...)
                 .textFieldStyle(.plain)
@@ -92,6 +98,11 @@ struct ItdamTextField<Trailing: View>: View {
                 .accessibilityHint(spokenHint)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// 처음 줄 수만큼 줄을 나눈 빈 글자
+    private var minLinesSizer: String {
+        Array(repeating: TextFieldValue.blankLine, count: minLines).joined(separator: "\n")
     }
 
     /// 이름과 안내 글이 다른 빈 칸에서만 읽는 안내 글
@@ -153,6 +164,10 @@ private struct FieldBoxModifier: ViewModifier {
             .background(isEnabled ? ItdamTheme.colors.bgCanvas : ItdamTheme.colors.bgSurfaceSubtle, in: shape)
             .overlay { shape.strokeBorder(borderColor, lineWidth: ComponentDefaults.borderWidth) }
     }
+}
+
+private enum TextFieldValue {
+    static let blankLine = " "
 }
 
 private enum ClearButtonValue {
