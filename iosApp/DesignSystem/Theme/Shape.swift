@@ -7,7 +7,7 @@
 
 import CoreGraphics
 
-/// 디자인 시스템 모서리 둥글기(pt), 피그마의 2xl은 이름이 숫자로 시작할 수 없어 xxl로 씀
+/// 디자인 시스템 모서리 둥글기(pt), 피그마의 2xl은 이름이 숫자로 시작할 수 없어 xxl로 표기
 struct ItdamRadius {
     let xs: CGFloat = 4
     let sm: CGFloat = 8

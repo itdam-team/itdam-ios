@@ -69,7 +69,7 @@ struct ItdamColors {
 }
 
 extension ItdamColors {
-    /// 라이트 모드 용도별 색, 디자인 시스템에 라이트 모드만 있어 다크 색은 두지 않음
+    /// 라이트 모드 용도별 색, 디자인 시스템에 라이트 모드만 있어 다크 색은 제외
     static let light = ItdamColors(
         bgAccent: ItdamPalette.secondary500,
         bgAccentSubtle: ItdamPalette.secondary50,

@@ -31,7 +31,7 @@ struct ItdamTextStyle {
     let weight: PretendardWeight
     let size: CGFloat
 
-    /// 시스템 글자 크기 설정에 맞춘 글자 크기, 모든 스타일이 iOS 본문(body) 기준 같은 비율로 커짐
+    /// 시스템 글자 크기 설정에 맞춘 글자 크기, 모든 스타일이 iOS 본문(body) 기준 같은 비율로 확대
     func scaledSize(for dynamicTypeSize: DynamicTypeSize) -> CGFloat {
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
         return UIFontMetrics(forTextStyle: .body).scaledValue(for: size, compatibleWith: traits)
@@ -71,7 +71,7 @@ private struct ItdamTextStyleModifier: ViewModifier {
     func body(content: Content) -> some View {
         let size = style.scaledSize(for: dynamicTypeSize)
         let font = style.weight.font(size: size)
-        // 글꼴 기본 줄 높이에서 140%까지 늘어난 만큼을 줄 사이에 넣고, 첫 줄 위 · 마지막 줄 아래에 절반씩 둬 피그마와 같게 맞춤
+        // 글꼴 기본 줄 높이에서 140%까지 늘어난 만큼을 줄 사이에 넣고, 첫 줄 위 · 마지막 줄 아래에 절반씩 둬 피그마와 같은 줄 높이로 표시
         let extraHeight = max(0, size * LineHeight.ratio - font.lineHeight)
         content
             .font(Font(font))
