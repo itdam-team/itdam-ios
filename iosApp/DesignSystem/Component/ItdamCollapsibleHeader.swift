@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-/// 이름과 ∨ 아이콘을 둔 머리글, 줄 전체를 누르면 아래 내용을 접고 펼침
+/// 이름과 ∨ 아이콘을 둔 머리글, 줄 전체를 누르면 아래 내용 접기 · 펼치기
 ///
-/// 접혀 있으면 ∨, 펼쳐져 있으면 ∧ 표시, 화면 읽기는 누르면 일어날 일을 함께 읽음
+/// 접혀 있으면 ∨, 펼쳐져 있으면 ∧ 표시, 화면 읽기는 누르면 일어날 일까지 안내
 struct ItdamCollapsibleHeader<Content: View>: View {
     let title: String
     @Binding var expanded: Bool

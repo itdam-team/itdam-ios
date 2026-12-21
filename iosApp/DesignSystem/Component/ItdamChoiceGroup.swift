@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-/// 선택지 중 하나를 고르는 칩 묶음(예: 있어요 / 없어요), 폭이 모자라면 다음 줄로 넘김
+/// 선택지 중 하나를 고르는 칩 묶음(예: 있어요 / 없어요), 폭이 모자라면 다음 줄에 배치
 ///
-/// `.disabled(_:)`로 끄면 고른 칩을 그대로 보여 주되 누를 수 없음
+/// `.disabled(_:)`로 끄면 고른 칩을 그대로 보여 주고 누르기만 차단
 struct ItdamChoiceGroup<Option: Hashable>: View {
     let options: [Option]
     let selected: Option?

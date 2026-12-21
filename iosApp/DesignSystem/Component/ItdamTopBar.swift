@@ -18,7 +18,7 @@ struct ItdamTopBar: View {
     private var hasButton: Bool { onBack != nil || onClose != nil }
 
     var body: some View {
-        // 버튼이 한쪽에만 있어도 반대쪽에 같은 폭의 빈 자리를 둬, 제목이 화면 가운데에 있으면서 버튼과 겹치지 않음
+        // 버튼이 한쪽에만 있어도 반대쪽에 같은 폭의 빈 자리를 둬, 제목을 버튼과 겹치지 않게 화면 가운데에 배치
         HStack(spacing: 0) {
             if hasButton {
                 BarButton(icon: .icBack, description: TopBarText.back, onClick: onBack)
@@ -33,7 +33,7 @@ struct ItdamTopBar: View {
             }
         }
         .frame(minHeight: ComponentDefaults.minTouchSize)
-        // 아이콘이 48 칸 가운데에 있어, 버튼이 있으면 xs만 띄워도 화면 끝에서 16쯤 떨어짐
+        // 아이콘이 48 칸 가운데에 있어, 버튼이 있으면 xs만 띄워도 화면 끝과의 간격은 16
         .padding(.horizontal, hasButton ? ItdamTheme.spacing.xs : ItdamTheme.spacing.xl)
     }
 }

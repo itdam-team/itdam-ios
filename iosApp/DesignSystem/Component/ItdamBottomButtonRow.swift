@@ -9,7 +9,7 @@ import SwiftUI
 
 /// 화면 아래에 작은 [건너뛰기]와 넓은 [다음으로]를 나란히 두는 버튼 줄
 ///
-/// 불러오는 중 · 저장 중에는 `nextEnabled` · `skipEnabled`로 버튼마다 따로 끔
+/// 불러오는 중 · 저장 중에는 `nextEnabled` · `skipEnabled`로 버튼마다 따로 비활성
 /// [다음으로]를 누를 수 없는 이유 한 줄은 쓰는 화면이 버튼 줄 위에 배치
 struct ItdamBottomButtonRow: View {
     let skipText: String
@@ -24,11 +24,11 @@ struct ItdamBottomButtonRow: View {
             SkipButton(text: skipText, onClick: onSkip)
                 .disabled(!skipEnabled)
                 // [건너뛰기]가 글자 폭만큼 먼저 차지하고 [다음으로]가 남은 폭을 모두 사용
-                .layoutPriority(1)
+                .layoutPriority(BottomButtonRowValue.skipLayoutPriority)
             ItdamButton(text: nextText, fillsWidth: true, fillsHeight: true, onClick: onNext)
                 .disabled(!nextEnabled)
         }
-        // 글자가 커져 한쪽 버튼이 두 줄이 되어도 두 버튼 높이를 맞춤
+        // 글자가 커져 한쪽 버튼이 두 줄이 되어도 두 버튼을 같은 높이로 표시
         .fixedSize(horizontal: false, vertical: true)
         .bottomButtonPadding()
     }
@@ -54,6 +54,11 @@ private struct SkipButton: View {
         }
         .dimsWhenPressed(drawsDisabled: true)
     }
+}
+
+private enum BottomButtonRowValue {
+    /// 기본값 0보다 높아 폭을 먼저 받는 우선순위
+    static let skipLayoutPriority: Double = 1
 }
 
 private enum PreviewValue {

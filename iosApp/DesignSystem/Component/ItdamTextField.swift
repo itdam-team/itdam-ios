@@ -25,10 +25,10 @@ struct ItdamTextField<Trailing: View>: View {
     @FocusState private var isFocused: Bool
 
     /// - Parameters:
-    ///   - minLines: 여러 줄을 적는 칸의 처음 줄 수, 더 적으면 늘어남
+    ///   - minLines: 여러 줄을 적는 칸의 처음 줄 수, 더 적으면 그만큼 확대
     ///   - clearVisible: 지우기 버튼을 보일 조건, 없으면 값이 있을 때 표시
     ///   - spokenLabel: 이름표를 그리지 않는 칸을 화면 읽기가 읽는 이름
-    ///   - onClear: 지우기 버튼을 누를 때의 동작, 없으면 값을 비움
+    ///   - onClear: 지우기 버튼을 누를 때의 동작, 없으면 값 비우기
     ///   - trailing: 상자 오른쪽 끝에 붙는 글자나 아이콘(예: 단위)
     init(
         value: Binding<String>,
@@ -88,7 +88,7 @@ struct ItdamTextField<Trailing: View>: View {
             TextField("", text: $value, axis: singleLine ? .horizontal : .vertical)
                 .lineLimit(minLines...)
                 .textFieldStyle(.plain)
-                // 비어 있을 때만 줄 간격이 높이에 한 번 더 더해져, 값을 적으면 칸 높이가 바뀌는 것을 막음
+                // 비어 있을 때만 줄 간격이 높이에 한 번 더 더해져, 값을 적으면 칸 높이가 바뀌는 것을 방지
                 .transformEnvironment(\.lineSpacing) { if singleLine || (value.isEmpty && minLines == 1) { $0 = 0 } }
                 .itdamTextStyle(ItdamTheme.typography.medium16)
                 .foregroundStyle(isEnabled ? ItdamTheme.colors.textPrimary : ItdamTheme.colors.textDisabled)

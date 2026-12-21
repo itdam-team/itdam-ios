@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// 테두리 카드, 흰 바탕 안에 내용을 세로로 나열하고 `onClick`이 있으면 카드 전체를 누를 수 있음
+/// 테두리 카드, 흰 바탕 안에 내용을 세로로 나열하고 `onClick`이 있으면 카드 전체가 버튼
 struct ItdamCard<Content: View>: View {
     var onClick: (() -> Void)?
     @ViewBuilder let content: Content

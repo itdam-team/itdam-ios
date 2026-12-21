@@ -9,7 +9,7 @@ import SwiftUI
 
 /// 입력한 기록 하나를 보여 주는 카드, 위에 제목과 연필 수정 버튼, 아래에 회색 정보 태그 표시
 ///
-/// `tags`는 기간처럼 기록에 딸린 짧은 정보, `onEdit`이 없으면 연필 버튼을 숨김
+/// `tags`는 기간처럼 기록에 딸린 짧은 정보, `onEdit`이 없으면 연필 버튼 없이 표시
 struct ItdamRecordCard: View {
     let title: String
     var tags: [String] = []
