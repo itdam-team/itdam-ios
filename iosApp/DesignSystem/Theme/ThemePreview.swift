@@ -28,6 +28,7 @@ private let colorSamples: [(String, Color)] = {
         ("bg/accent", colors.bgAccent),
         ("bg/accent-subtle", colors.bgAccentSubtle),
         ("bg/brand", colors.bgBrand),
+        ("bg/brand-pressed", colors.bgBrandPressed),
         ("bg/brand-subtle", colors.bgBrandSubtle),
         ("bg/canvas", colors.bgCanvas),
         ("bg/disabled", colors.bgDisabled),
@@ -36,6 +37,7 @@ private let colorSamples: [(String, Color)] = {
         ("bg/surface-subtle", colors.bgSurfaceSubtle),
         ("border/brand", colors.borderBrand),
         ("border/default", colors.borderDefault),
+        ("border/error", colors.borderError),
         ("border/strong", colors.borderStrong),
         ("icon/brand", colors.iconBrand),
         ("icon/default", colors.iconDefault),
@@ -77,6 +79,7 @@ private let radiusSamples: [(String, CGFloat)] = {
         ("radius/xs", radius.xs),
         ("radius/sm", radius.sm),
         ("radius/md", radius.md),
+        ("radius/lg", radius.lg),
         ("radius/xl", radius.xl),
         ("radius/2xl", radius.xxl),
         ("radius/full", radius.full),
@@ -128,7 +131,7 @@ private struct SampleRow<Sample: View>: View {
     }
 }
 
-/// 용도별 색 23개
+/// 용도별 색 25개
 private struct ColorValues: View {
     var body: some View {
         ThemeSection(title: ThemePreviewValue.colorTitle) {
@@ -175,7 +178,7 @@ private struct WeightValues: View {
     }
 }
 
-/// 모서리 6개와 간격 6개
+/// 모서리 7개와 간격 6개
 private struct RadiusAndSpacingValues: View {
     var body: some View {
         ThemeSection(title: ThemePreviewValue.radiusTitle) {

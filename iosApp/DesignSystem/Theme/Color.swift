@@ -44,6 +44,7 @@ struct ItdamColors {
     let bgAccent: Color
     let bgAccentSubtle: Color
     let bgBrand: Color
+    let bgBrandPressed: Color
     let bgBrandSubtle: Color
     let bgCanvas: Color
     let bgDisabled: Color
@@ -52,6 +53,7 @@ struct ItdamColors {
     let bgSurfaceSubtle: Color
     let borderBrand: Color
     let borderDefault: Color
+    let borderError: Color
     let borderStrong: Color
     let iconBrand: Color
     let iconDefault: Color
@@ -72,6 +74,7 @@ extension ItdamColors {
         bgAccent: ItdamPalette.secondary500,
         bgAccentSubtle: ItdamPalette.secondary50,
         bgBrand: ItdamPalette.primary500,
+        bgBrandPressed: ItdamPalette.primary400,
         bgBrandSubtle: ItdamPalette.primary50,
         bgCanvas: ItdamPalette.gray100,
         bgDisabled: ItdamPalette.gray500,
@@ -80,6 +83,7 @@ extension ItdamColors {
         bgSurfaceSubtle: ItdamPalette.gray200,
         borderBrand: ItdamPalette.primary500,
         borderDefault: ItdamPalette.gray300,
+        borderError: ItdamPalette.red500,
         borderStrong: ItdamPalette.gray400,
         iconBrand: ItdamPalette.primary500,
         iconDefault: ItdamPalette.gray900,
