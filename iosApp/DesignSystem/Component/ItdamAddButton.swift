@@ -41,7 +41,7 @@ struct ItdamAddButton: View {
             .background(isEnabled ? color.background : colors.bgCanvas, in: RoundedRectangle(cornerRadius: ItdamTheme.radius.md))
             .contentShape(Rectangle())
         }
-        .dimsWhenPressed()
+        .dimsWhenPressed(drawsDisabled: true)
     }
 }
 

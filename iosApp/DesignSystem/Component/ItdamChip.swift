@@ -23,7 +23,7 @@ struct ItdamChip: View {
                 // 칩은 작게 보이되 누르는 영역은 최소 크기 확보
                 chip.minTouchArea()
             }
-            .dimsWhenPressed()
+            .dimsWhenPressed(drawsDisabled: true)
             .accessibilityAddTraits(selected ? .isSelected : [])
         } else {
             chip

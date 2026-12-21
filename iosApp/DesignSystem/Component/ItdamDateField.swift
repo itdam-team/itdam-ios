@@ -50,7 +50,7 @@ struct ItdamDateField: View {
                 .fieldBox()
                 .contentShape(Rectangle())
             }
-            .dimsWhenPressed()
+            .dimsWhenPressed(drawsDisabled: true)
             .accessibilityLabel(description)
         }
     }

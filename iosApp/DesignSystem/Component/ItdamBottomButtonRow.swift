@@ -52,7 +52,7 @@ private struct SkipButton: View {
                 .background(ItdamTheme.colors.bgCanvas, in: RoundedRectangle(cornerRadius: ItdamTheme.radius.md))
                 .minTouchArea()
         }
-        .dimsWhenPressed()
+        .dimsWhenPressed(drawsDisabled: true)
     }
 }
 

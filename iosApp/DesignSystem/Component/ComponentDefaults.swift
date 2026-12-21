@@ -31,9 +31,11 @@ extension View {
         contentShape(Rectangle().inset(by: (visibleSize - ComponentDefaults.minTouchSize) * TouchArea.oneSideShare))
     }
 
-    /// 눌림 색이 따로 없는 컴포넌트의 눌림 표시, 누르는 동안 iOS 기본 동작으로 흐려짐
-    func dimsWhenPressed() -> some View {
-        modifier(DimsWhenPressedModifier())
+    /// 눌림 색이 따로 없는 컴포넌트의 눌림 · 꺼짐 표시, iOS 기본 동작으로 흐리게 표시
+    ///
+    /// `drawsDisabled`는 꺼진 색을 직접 그리는 컴포넌트에서 켜고, 이때는 꺼진 동안의 시스템 흐림 효과를 제외
+    func dimsWhenPressed(drawsDisabled: Bool = false) -> some View {
+        modifier(DimsWhenPressedModifier(drawsDisabled: drawsDisabled))
     }
 }
 
@@ -42,15 +44,16 @@ private enum TouchArea {
     static let oneSideShare: CGFloat = 0.5
 }
 
-/// 꺼진 모양은 컴포넌트가 직접 그리므로, 꺼진 동안에는 시스템이 한 번 더 흐리게 하지 않는 스타일로 교체
+/// 기본은 시스템 스타일, 꺼진 색을 직접 그리는 컴포넌트는 꺼진 동안만 라벨을 그대로 표시하는 스타일로 교체
 private struct DimsWhenPressedModifier: ViewModifier {
+    let drawsDisabled: Bool
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
-        if isEnabled {
-            content.buttonStyle(.plain)
-        } else {
+        if drawsDisabled, !isEnabled {
             content.buttonStyle(UnchangedButtonStyle())
+        } else {
+            content.buttonStyle(.plain)
         }
     }
 }
