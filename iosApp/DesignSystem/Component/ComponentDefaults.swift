@@ -17,6 +17,8 @@ enum ComponentDefaults {
     static let borderWidth: CGFloat = 1
     /// 아이콘 기본 크기
     static let iconSize: CGFloat = 24
+    /// 팝업 뒤 어두운 배경색, 검정 40%
+    static let scrimColor = Color.black.opacity(0.4)
 }
 
 extension View {
