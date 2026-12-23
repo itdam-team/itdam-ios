@@ -18,13 +18,14 @@ struct PlaceholderAction {
     var target: ItdamRoute?
     var condition: String?
     var sheet: PlaceholderSheet?
-    var onClick: (ItdamNavigator) -> Void = { _ in }
+    var onClick: (ItdamNavigator) -> Void
 
-    /// 시트 · 팝업을 여는 버튼
-    init(_ text: String, condition: String? = nil, sheet: PlaceholderSheet) {
+    /// 시트 · 팝업을 여는 버튼, 홈 위의 팝업처럼 여는 상태가 따로 있으면 `onClick`에서 열기
+    init(_ text: String, condition: String? = nil, sheet: PlaceholderSheet, onClick: @escaping (ItdamNavigator) -> Void = { _ in }) {
         self.text = text
         self.condition = condition
         self.sheet = sheet
+        self.onClick = onClick
     }
 
     /// 화면에 머문 채 `onClick`만 하는 버튼
@@ -113,8 +114,8 @@ struct PlaceholderDialog: View {
     }
 }
 
-/// 이동 버튼 목록을 담은 스크롤 영역, 05-01 건강 카드 시트의 내용에도 사용
-struct PlaceholderBody: View {
+/// 이동 버튼 목록을 담은 스크롤 영역
+private struct PlaceholderBody: View {
     let actions: [PlaceholderAction]
     let onAction: (PlaceholderAction) -> Void
 
@@ -126,7 +127,8 @@ struct PlaceholderBody: View {
     }
 }
 
-private struct PlaceholderActionList: View {
+/// 이동 버튼 목록, 05-01 건강 카드 시트의 내용에도 사용
+struct PlaceholderActionList: View {
     let actions: [PlaceholderAction]
     let onAction: (PlaceholderAction) -> Void
 
