@@ -9,3 +9,9 @@ PRODUCT_BUNDLE_IDENTIFIER[config=Release]=com.itdam.app.beta
 
 CURRENT_PROJECT_VERSION=1
 MARKETING_VERSION=1.0
+
+// mock 저장소 사용 여부(YES · NO), debug 앱은 커밋하지 않는 Local.xcconfig에 적은 값으로 변경 가능
+ITDAM_USE_MOCK=YES
+#include? "Local.xcconfig"
+// release 앱은 항상 서버 저장소
+ITDAM_USE_MOCK[config=Release]=NO
