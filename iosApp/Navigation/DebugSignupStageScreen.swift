@@ -12,7 +12,7 @@
     /// debug 빌드 전용 가입 단계 바꾸기 화면, 단계를 고르면 시작 화면부터 다시 시작해 첫 화면 분기 확인
     struct DebugSignupStageScreen: View {
         @Environment(ItdamNavigator.self) private var navigator
-        @Environment(SignupStageHolder.self) private var signup
+        @Environment(\.sharedContainer) private var container
 
         var body: some View {
             VStack(spacing: 0) {
@@ -24,8 +24,9 @@
                             .foregroundStyle(ItdamTheme.colors.textSecondary)
                             .multilineTextAlignment(.center)
                         ForEach(DebugText.stages, id: \.label) { stage, label in
-                            ItdamButton(text: label, type: stage == signup.stage ? .primary : .secondary, fillsWidth: true) {
-                                signup.stage = stage
+                            let isCurrent = stage == container.fakeAccount?.currentStage
+                            ItdamButton(text: label, type: isCurrent ? .primary : .secondary, fillsWidth: true) {
+                                container.fakeAccount?.changeStage(stage: stage)
                                 navigator.stack.navigateClearingAll(.start)
                             }
                         }
@@ -62,6 +63,6 @@
     #Preview {
         DebugSignupStageScreen()
             .environment(ItdamNavigator())
-            .environment(SignupStageHolder())
+            .previewContainer()
     }
 #endif

@@ -9,9 +9,14 @@ import SharedLogic
 import SwiftUI
 
 extension View {
-    /// 아래 화면들이 꺼내 쓸 공유 로직 창구 전달, 앱은 시작할 때 만든 하나를 전달하고 Preview는 각자 만들어 전달
+    /// 아래 화면들이 꺼내 쓸 공유 로직 창구 전달, 앱을 시작할 때 만든 하나를 전달
     func sharedContainer(_ container: SharedContainer) -> some View {
         environment(\.providedContainer, container)
+    }
+
+    /// Preview 전용 창구 전달, 빌드 설정과 상관없이 mock 저장소 사용
+    func previewContainer() -> some View {
+        sharedContainer(SharedContainer(config: AppConfig(baseUrl: "", useMock: true, enableNetworkLog: false)))
     }
 }
 
