@@ -4,7 +4,7 @@ import SwiftUI
 struct ItdamApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ItdamNavHost()
         }
     }
 }
