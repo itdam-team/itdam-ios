@@ -204,4 +204,5 @@ private enum PreviewValue {
         ]
     )
     .environment(ItdamNavigator())
+    .previewContainer()
 }
