@@ -27,7 +27,7 @@
                             let isCurrent = stage == container.fakeAccount?.currentStage
                             ItdamButton(text: label, type: isCurrent ? .primary : .secondary, fillsWidth: true) {
                                 container.fakeAccount?.changeStage(stage: stage)
-                                navigator.stack.navigateClearingAll(.start)
+                                navigator.restartFromStart()
                             }
                         }
                     }

@@ -18,6 +18,7 @@ struct ItdamNavHost: View {
                 .edgeSwipeBackEnabled()
                 .navigationDestination(for: ItdamRoute.self) { RouteScreen(route: $0) }
         }
+        .id(navigator.restartCount)
         .environment(navigator)
     }
 }
