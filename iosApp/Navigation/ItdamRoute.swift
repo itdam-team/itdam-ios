@@ -101,6 +101,11 @@ enum ItdamRoute: Hashable {
     case notificationSettings
     /// 06-04 알림
     case notifications
+
+    #if DEBUG
+        /// debug 빌드 전용 가입 단계 바꾸기 화면, 번호 없음
+        case debugSignupStage
+    #endif
 }
 
 extension ItdamRoute {
@@ -108,6 +113,9 @@ extension ItdamRoute {
     var screenInfo: ScreenInfo? {
         switch self {
         case .start, .visitScheduleDone, .envelopeCapture: nil
+        #if DEBUG
+            case .debugSignupStage: nil
+        #endif
         case .login: .login
         case .serviceConsent: .serviceConsent
         case .basicInfoInput: .basicInfoInput

@@ -46,6 +46,9 @@ private struct RouteScreen: View {
             MedicationGraph(route: route)
         case .healthCardSharing, .more, .basicInfoEdit, .notificationSettings, .notifications:
             SettingsGraph(route: route)
+        #if DEBUG
+            case .debugSignupStage: DebugSignupStageScreen()
+        #endif
         }
     }
 }

@@ -121,8 +121,13 @@ private struct PlaceholderBody: View {
 
     var body: some View {
         ScrollView {
-            PlaceholderActionList(actions: actions, onAction: onAction)
-                .padding(ItdamTheme.spacing.xl)
+            VStack(spacing: ItdamTheme.spacing.md) {
+                PlaceholderActionList(actions: actions, onAction: onAction)
+                #if DEBUG
+                    DebugSignupStageButton()
+                #endif
+            }
+            .padding(ItdamTheme.spacing.xl)
         }
     }
 }
