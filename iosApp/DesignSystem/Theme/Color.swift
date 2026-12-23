@@ -101,7 +101,7 @@ extension ItdamColors {
 
 extension Color {
     /// 피그마 표기와 같은 0xRRGGBB 값으로 만드는 sRGB 색
-    fileprivate init(hex: UInt32) {
+    init(hex: UInt32) {
         self.init(
             .sRGB,
             red: HexComponent.value(hex, shift: HexComponent.redShift),
