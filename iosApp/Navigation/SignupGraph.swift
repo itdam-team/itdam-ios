@@ -14,13 +14,19 @@ struct SignupGraph: View {
     @Environment(ItdamNavigator.self) private var navigator
 
     var body: some View {
-        PlaceholderScreen(route: route, actions: actions)
+        switch route {
+        case .serviceConsent:
+            ServiceConsentScreen(
+                onSaved: { navigator.stack.navigateOrReturn(.basicInfoInput) },
+                onBack: { navigator.stack.back() }
+            )
+        default: PlaceholderScreen(route: route, actions: actions)
+        }
     }
 
     private var actions: [PlaceholderAction] {
         switch route {
         case .login: loginActions
-        case .serviceConsent: [PlaceholderAction(ButtonText.agree, to: .basicInfoInput)]
         case .basicInfoInput:
             [PlaceholderAction(ButtonText.next, to: .questionnaireChecklist) { $0.stack.navigateToQuestionnaireChecklist() }]
         case .questionnaireChecklist: checklistActions
@@ -136,7 +142,6 @@ let questionnaireItems: [(item: QuestionnaireItem, text: String)] = [
 
 private enum ButtonText {
     static let login = "Google · 카카오로 계속하기"
-    static let agree = "동의하고 시작하기"
     static let next = "다음"
     static let goNext = "다음으로"
     static let skip = "건너뛰기"
