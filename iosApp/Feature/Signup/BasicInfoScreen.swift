@@ -10,7 +10,7 @@ import SwiftUI
 
 /// 01-03 기본 정보 입력, 이름 · 생년월일 · 성별을 채워야 [다음으로]가 켜지고 저장하면 `onSaved` 호출
 ///
-/// 뒤로 버튼 · 왼쪽 끝 밀기 · 화면 읽기의 뒤로 동작은 입력이 있으면 나가기 확인 팝업을 띄우고, 없으면 `onBack` 호출
+/// 뒤로 버튼 · 왼쪽 끝 밀기 · 화면 읽기의 뒤로 동작은 입력이 있으면 나가기 확인 팝업을 띄우고, 없으면 `onBack` 호출, 저장 중에는 무시
 struct BasicInfoScreen: View {
     let onSaved: () -> Void
     let onBack: () -> Void
@@ -55,7 +55,7 @@ private struct BasicInfoContent: View {
         .itdamDialog(isPresented: $viewModel.isLeaveDialogOpen) {
             ItdamUnsavedChangesDialog(onDismiss: { viewModel.isLeaveDialogOpen = false }, onLeave: leave)
         }
-        .interceptsEdgeSwipeBack(when: viewModel.hasInput, perform: requestBack)
+        .interceptsEdgeSwipeBack(when: viewModel.hasInput || viewModel.isSaving, perform: requestBack)
         .accessibilityAction(.escape, requestBack)
     }
 

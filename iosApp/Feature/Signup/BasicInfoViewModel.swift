@@ -63,8 +63,11 @@ final class BasicInfoViewModel {
         rhType = rhType == type ? nil : type
     }
 
-    /// 뒤로 가기, 입력이 있으면 나가기 확인 팝업을 띄우고 true
+    /// 뒤로 가기, 입력이 있으면 나가기 확인 팝업을 띄우고 true, 나가도 되면 false
+    ///
+    /// 저장 중에 나가면 저장이 끝난 뒤 다음 화면으로 끌려가므로 팝업 없이 true를 돌려주고 화면에 머무는 처리
     func requestLeave() -> Bool {
+        guard !isSaving else { return true }
         guard hasInput else { return false }
         isLeaveDialogOpen = true
         return true
@@ -78,6 +81,8 @@ final class BasicInfoViewModel {
         let info = BasicInfo(name: trimmedName, birthDate: birthDate, gender: gender, aboBloodType: aboBloodType, rhType: rhType)
         do {
             _ = try await signupRepository.saveBasicInfo(info: info).toResult(KotlinUnit.self).get()
+            // 저장 중에 연 달력이 다음 화면 위에 남지 않도록 닫기
+            isCalendarOpen = false
             return true
         } catch {
             return false
