@@ -20,6 +20,11 @@ struct SignupGraph: View {
                 onSaved: { navigator.stack.navigateOrReturn(.basicInfoInput) },
                 onBack: { navigator.stack.back() }
             )
+        case .basicInfoInput:
+            BasicInfoScreen(
+                onSaved: { navigator.stack.navigateToQuestionnaireChecklist() },
+                onBack: { navigator.stack.back() }
+            )
         default: PlaceholderScreen(route: route, actions: actions)
         }
     }
@@ -27,8 +32,6 @@ struct SignupGraph: View {
     private var actions: [PlaceholderAction] {
         switch route {
         case .login: loginActions
-        case .basicInfoInput:
-            [PlaceholderAction(ButtonText.next, to: .questionnaireChecklist) { $0.stack.navigateToQuestionnaireChecklist() }]
         case .questionnaireChecklist: checklistActions
         case .diagnosedDisease(let editing):
             [PlaceholderAction(ButtonText.goNext, to: .diseaseRecord(editing: editing), condition: Condition.hasDisease)]
@@ -142,7 +145,6 @@ let questionnaireItems: [(item: QuestionnaireItem, text: String)] = [
 
 private enum ButtonText {
     static let login = "Google · 카카오로 계속하기"
-    static let next = "다음"
     static let goNext = "다음으로"
     static let skip = "건너뛰기"
     static let home = "나중에 마저 입력하기 · 홈으로"
