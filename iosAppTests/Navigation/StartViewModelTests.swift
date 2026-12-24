@@ -64,6 +64,14 @@ private final class StubAuthRepository: NSObject, AuthRepository {
     func login(provider: LoginProvider) async throws -> ApiResult {
         results.removeFirst()
     }
+
+    func logout() async throws -> ApiResult {
+        results.removeFirst()
+    }
+
+    func withdraw() async throws -> ApiResult {
+        results.removeFirst()
+    }
 }
 
 /// 조회 실패 종류, Swift Testing이 공유 로직 객체를 인자로 받으면 멈춰 enum으로 전달
