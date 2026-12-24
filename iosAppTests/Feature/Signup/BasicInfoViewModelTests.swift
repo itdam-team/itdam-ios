@@ -121,6 +121,33 @@ struct BasicInfoViewModelTests {
         #expect(repository.savedInfos.count == 1)
     }
 
+    @Test func leaveWhileSaving_staysWithoutAsking() async {
+        let viewModel = makeFilledViewModel()
+        repository.duringSave = {
+            #expect(viewModel.requestLeave())
+            #expect(!viewModel.isLeaveDialogOpen)
+        }
+
+        #expect(await viewModel.submit() == true)
+    }
+
+    @Test func leaveAfterSaveFails_asksAgain() async {
+        let viewModel = makeFilledViewModel()
+        repository.result = StubSignupRepository.networkError
+
+        #expect(await viewModel.submit() == false)
+        #expect(viewModel.requestLeave())
+        #expect(viewModel.isLeaveDialogOpen)
+    }
+
+    @Test func submitSucceeds_closesCalendarOpenedWhileSaving() async {
+        let viewModel = makeFilledViewModel()
+        repository.duringSave = { viewModel.isCalendarOpen = true }
+
+        #expect(await viewModel.submit() == true)
+        #expect(!viewModel.isCalendarOpen)
+    }
+
     private func makeViewModel() -> BasicInfoViewModel {
         let container = SharedContainer(config: AppConfig(baseUrl: "", useMock: true, enableNetworkLog: false))
         return BasicInfoViewModel(signupRepository: repository, timeProvider: container.timeProvider)
