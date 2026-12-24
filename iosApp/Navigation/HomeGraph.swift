@@ -27,7 +27,7 @@ struct HomeGraph: View {
 
     private var bottomBar: some View {
         HomeBottomBar(
-            // 임시 - 저장소를 연결하면 기본 정보의 이름으로 교체
+            // 임시 - 홈 화면을 만들 때 기본 정보의 이름으로 교체
             userName: nil,
             isAddButtonVisible: navigator.homeOverlay.isAddButtonVisible,
             isAddMenuOpen: navigator.homeOverlay.isAddMenuOpen,

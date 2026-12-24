@@ -9,10 +9,10 @@
     import SharedLogic
     import SwiftUI
 
-    /// debug 빌드 전용 가입 단계 바꾸기 화면, 단계를 고르면 시작 화면부터 다시 시작해 첫 화면 분기 확인
+    /// debug 빌드이면서 mock 저장소일 때만 쓰는 가입 단계 바꾸기 화면, 단계를 고르면 시작 화면부터 다시 시작해 첫 화면 분기 확인
     struct DebugSignupStageScreen: View {
         @Environment(ItdamNavigator.self) private var navigator
-        @Environment(SignupStageHolder.self) private var signup
+        @Environment(\.sharedContainer) private var container
 
         var body: some View {
             VStack(spacing: 0) {
@@ -24,9 +24,10 @@
                             .foregroundStyle(ItdamTheme.colors.textSecondary)
                             .multilineTextAlignment(.center)
                         ForEach(DebugText.stages, id: \.label) { stage, label in
-                            ItdamButton(text: label, type: stage == signup.stage ? .primary : .secondary, fillsWidth: true) {
-                                signup.stage = stage
-                                navigator.stack.navigateClearingAll(.start)
+                            let isCurrent = stage == container.fakeAccount?.currentStage
+                            ItdamButton(text: label, type: isCurrent ? .primary : .secondary, fillsWidth: true) {
+                                container.fakeAccount?.changeStage(stage: stage)
+                                navigator.restartFromStart()
                             }
                         }
                     }
@@ -37,13 +38,16 @@
         }
     }
 
-    /// 임시 화면 맨 아래에 두어 가입 단계 바꾸기 화면을 여는 debug 버튼
+    /// 임시 화면 맨 아래에 두어 가입 단계 바꾸기 화면을 여는 debug 버튼, 바꿀 가짜 계정이 있는 mock 저장소일 때만 표시
     struct DebugSignupStageButton: View {
         @Environment(ItdamNavigator.self) private var navigator
+        @Environment(\.sharedContainer) private var container
 
         var body: some View {
-            ItdamButton(text: DebugText.title, type: .inverse, fillsWidth: true) {
-                navigator.stack.navigateOrReturn(.debugSignupStage)
+            if container.fakeAccount != nil {
+                ItdamButton(text: DebugText.title, type: .inverse, fillsWidth: true) {
+                    navigator.stack.navigateOrReturn(.debugSignupStage)
+                }
             }
         }
     }
@@ -62,6 +66,6 @@
     #Preview {
         DebugSignupStageScreen()
             .environment(ItdamNavigator())
-            .environment(SignupStageHolder())
+            .previewContainer()
     }
 #endif

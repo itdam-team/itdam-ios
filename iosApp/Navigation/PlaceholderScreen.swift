@@ -171,7 +171,7 @@ extension ItdamRoute {
     }
 }
 
-/// 임시 - 저장소를 연결하면 실제 값으로 교체, 임시 화면이 다음 화면에 넘기는 가상 값
+/// 임시 - 화면마다 실제 화면이 나오면 교체, 임시 화면이 다음 화면에 넘기는 가상 값
 enum PlaceholderSample {
     static let visitId = "sample-visit"
     static let bundleId = "sample-bundle"
@@ -204,4 +204,5 @@ private enum PreviewValue {
         ]
     )
     .environment(ItdamNavigator())
+    .previewContainer()
 }

@@ -4,6 +4,8 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>ItdamUseMock</key>
+	<string>$(ITDAM_USE_MOCK)</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>pretendard_variable.ttf</string>

@@ -38,6 +38,23 @@ Xcode에서 `iosApp.xcodeproj`를 열어 실행합니다. 공유 로직은 처�
 
 ---
 
+### 🔀 mock · 서버 저장소
+
+| 빌드 | 사용하는 저장소 |
+|------|------|
+| Debug | 기본은 mock 저장소(가상 데이터), 아래 방법으로 서버 저장소로 변경 가능 |
+| Release | 항상 서버 저장소, 서버 저장소가 아직 없는 기능은 mock 저장소 |
+
+debug 앱에서 서버 저장소를 쓰려면 `Configuration/Local.xcconfig` 파일을 만들어 아래 한 줄을 적고 다시 빌드 (커밋 대상에서 제외)
+
+```xcconfig
+ITDAM_USE_MOCK=NO
+```
+
+debug 앱의 가입 단계 바꾸기 화면은 mock 저장소일 때만 표시
+
+---
+
 ### 🧹 코드 형식
 
 Xcode에 포함된 swift-format을 쓰므로 따로 설치하지 않습니다. 규칙은 [`.swift-format`](./.swift-format)에 있고, 한 줄 최대 140자와 들여쓰기 4칸 외에는 기본값입니다.

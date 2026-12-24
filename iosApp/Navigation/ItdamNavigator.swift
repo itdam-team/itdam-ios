@@ -16,10 +16,22 @@ final class ItdamNavigator {
     var stack = RouteStack(root: .start)
     var homeOverlay = HomeOverlayState()
 
+    /// 다시 시작한 횟수, 바뀌면 NavigationStack을 새로 생성
+    private(set) var restartCount = 0
+
     /// 시작 화면에서 가입 단계에 맞는 첫 화면으로 이동
     func navigateFromStart(_ stage: SignupStage) {
         homeOverlay.arriveFromOtherScreen()
         withoutAnimation { stack.navigateFromStart(startRoute(for: stage)) }
+    }
+
+    /// 앱을 새로 연 것처럼 시작 화면부터 다시 시작
+    ///
+    /// 쓰던 NavigationStack에서 바로 이어 01-02 · 01-03을 쌓으면 빈 화면이나 01-01에 멈춰, NavigationStack을 새로 생성
+    func restartFromStart() {
+        homeOverlay = HomeOverlayState()
+        stack = RouteStack(root: .start)
+        restartCount += 1
     }
 
     /// 버튼을 눌러 홈으로 이동, 건강 카드 시트는 접힌 상태이고 `healthCardExpanded`면 펼친 상태
