@@ -23,7 +23,7 @@ extension AppConfig {
         }
     }
 
-    // 잘못 적은 값을 기본값으로 바꾸면 어느 저장소를 쓰는지 알 수 없어 앱을 멈춤
+    // 잘못 적은 값을 기본값으로 바꾸면 어느 저장소를 쓰는지 알 수 없어 앱 중단
     private static func useMockForCurrentBuild() -> Bool {
         let value = Bundle.main.object(forInfoDictionaryKey: BuildValue.useMockKey) as? String
         guard let useMock = parseUseMock(value) else {

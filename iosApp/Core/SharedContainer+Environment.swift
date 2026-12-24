@@ -23,7 +23,7 @@ extension View {
 extension EnvironmentValues {
     /// 저장소를 꺼내는 공유 로직 창구
     var sharedContainer: SharedContainer {
-        // 대신 쓸 창구를 만들면 화면마다 데이터가 달라져도 알 수 없어 앱을 멈춤
+        // 대신 쓸 창구를 만들면 화면마다 데이터가 달라져도 알 수 없어 앱 중단
         guard let providedContainer else { preconditionFailure(ContainerMessage.missing) }
         return providedContainer
     }
