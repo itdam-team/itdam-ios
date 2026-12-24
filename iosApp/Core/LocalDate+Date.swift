@@ -24,6 +24,11 @@ extension Calendar {
 extension LocalDate {
     var monthValue: Int { Int(month.ordinal) + 1 }
 
+    /// 시스템 달력에 표시하거나 고른 날로 넘길 연 · 월 · 일
+    var components: DateComponents {
+        DateComponents(calendar: .app, year: Int(year), month: monthValue, day: Int(day))
+    }
+
     /// 시스템 달력에 넘길 값, 서머타임이 있던 해에도 날짜가 밀리지 않도록 낮 12시 사용
     var date: Date? {
         Calendar.app.date(from: DateComponents(year: Int(year), month: monthValue, day: Int(day), hour: 12))
