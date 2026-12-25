@@ -10,16 +10,18 @@ import SwiftUI
 /// 앱 전체의 화면 이동, 시작 화면에서 가입 단계를 확인해 첫 화면으로 이동
 struct ItdamNavHost: View {
     @State private var navigator = ItdamNavigator()
+    @State private var edgeSwipeInterceptor = EdgeSwipeInterceptor()
 
     var body: some View {
         NavigationStack(path: $navigator.stack.path) {
             RouteScreen(route: navigator.stack.root)
                 .id(navigator.stack.root)
-                .edgeSwipeBackEnabled()
+                .edgeSwipeBackEnabled(interceptor: edgeSwipeInterceptor)
                 .navigationDestination(for: ItdamRoute.self) { RouteScreen(route: $0) }
         }
-        .id(navigator.restartCount)
+        .id(navigator.stackGeneration)
         .environment(navigator)
+        .environment(\.edgeSwipeInterceptor, edgeSwipeInterceptor)
     }
 }
 

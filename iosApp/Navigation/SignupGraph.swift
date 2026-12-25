@@ -14,15 +14,33 @@ struct SignupGraph: View {
     @Environment(ItdamNavigator.self) private var navigator
 
     var body: some View {
-        PlaceholderScreen(route: route, actions: actions)
+        switch route {
+        case .login: LoginScreen(onLoggedIn: moveAfterLogin)
+        case .serviceConsent:
+            ServiceConsentScreen(
+                onSaved: { navigator.stack.navigateOrReturn(.basicInfoInput) },
+                onBack: { navigator.stack.back() }
+            )
+        case .basicInfoInput:
+            BasicInfoScreen(
+                onSaved: { navigator.stack.navigateToQuestionnaireChecklist() },
+                onBack: { navigator.stack.back() }
+            )
+        default: PlaceholderScreen(route: route, actions: actions)
+        }
+    }
+
+    /// 가입을 마친 계정은 건강 카드 시트를 접은 홈으로, 그 밖은 가입 단계에 맞는 화면으로 이동
+    private func moveAfterLogin(_ stage: SignupStage) {
+        if stage == .completed {
+            navigator.navigateToHome()
+        } else {
+            navigator.stack.navigateAfterLogin(stage)
+        }
     }
 
     private var actions: [PlaceholderAction] {
         switch route {
-        case .login: loginActions
-        case .serviceConsent: [PlaceholderAction(ButtonText.agree, to: .basicInfoInput)]
-        case .basicInfoInput:
-            [PlaceholderAction(ButtonText.next, to: .questionnaireChecklist) { $0.stack.navigateToQuestionnaireChecklist() }]
         case .questionnaireChecklist: checklistActions
         case .diagnosedDisease(let editing):
             [PlaceholderAction(ButtonText.goNext, to: .diseaseRecord(editing: editing), condition: Condition.hasDisease)]
@@ -49,18 +67,6 @@ struct SignupGraph: View {
         case .questionnaireStepDone(let item): stepDoneActions(finished: item)
         default: []
         }
-    }
-
-    private var loginActions: [PlaceholderAction] {
-        [
-            PlaceholderAction(ButtonText.login, to: .serviceConsent, condition: Condition.consentPending) {
-                $0.stack.navigateAfterLogin(.consentPending)
-            },
-            PlaceholderAction(ButtonText.login, to: .basicInfoInput, condition: Condition.basicInfoPending) {
-                $0.stack.navigateAfterLogin(.basicInfoPending)
-            },
-            PlaceholderAction(ButtonText.login, to: .home, condition: Condition.signupCompleted) { $0.navigateToHome() },
-        ]
     }
 
     /// 홈이 쌓여 있으면 가입을 마친 뒤 05-01 건강 카드에서 들어온 것이라 시트가 펼쳐진 홈으로 이동
@@ -135,9 +141,6 @@ let questionnaireItems: [(item: QuestionnaireItem, text: String)] = [
 ]
 
 private enum ButtonText {
-    static let login = "Google · 카카오로 계속하기"
-    static let agree = "동의하고 시작하기"
-    static let next = "다음"
     static let goNext = "다음으로"
     static let skip = "건너뛰기"
     static let home = "나중에 마저 입력하기 · 홈으로"
@@ -156,9 +159,6 @@ private enum ButtonText {
 }
 
 private enum Condition {
-    static let consentPending = "처음 가입 · 동의 전 계정"
-    static let basicInfoPending = "기본 정보 입력 전 계정"
-    static let signupCompleted = "가입을 마친 계정"
     static let answered = "작성 완료 항목을 수정할 때"
     static let duringSignup = "가입할 때"
     static let fromHealthCard = "건강 카드에서 들어왔을 때"
