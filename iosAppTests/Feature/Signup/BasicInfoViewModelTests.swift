@@ -140,6 +140,60 @@ struct BasicInfoViewModelTests {
         #expect(viewModel.isLeaveDialogOpen)
     }
 
+    @Test func inputWhileSaving_isIgnored() async {
+        let viewModel = makeFilledViewModel()
+        let submitted = viewModel.form
+        repository.duringSave = {
+            viewModel.name = "다른 이름"
+            viewModel.selectGender(.male)
+            viewModel.toggleAboBloodType(.a)
+            viewModel.toggleRhType(.positive)
+            viewModel.selectBirthDate(viewModel.today)
+            viewModel.openCalendar()
+            #expect(!viewModel.isCalendarOpen)
+        }
+
+        #expect(await viewModel.submit() == true)
+        #expect(viewModel.form == submitted)
+    }
+
+    @Test func inputAfterSaveFails_isAccepted() async {
+        let viewModel = makeFilledViewModel()
+        repository.result = StubSignupRepository.networkError
+
+        #expect(await viewModel.submit() == false)
+        viewModel.toggleAboBloodType(.a)
+        viewModel.openCalendar()
+
+        #expect(viewModel.form.aboBloodType == .a)
+        #expect(viewModel.isCalendarOpen)
+    }
+
+    @Test func leaveAfterSave_asksOnlyWhenChanged() async {
+        let viewModel = makeFilledViewModel()
+
+        #expect(await viewModel.submit() == true)
+        #expect(!viewModel.requestLeave())
+
+        viewModel.toggleRhType(.positive)
+        #expect(viewModel.requestLeave())
+        viewModel.isLeaveDialogOpen = false
+
+        viewModel.toggleRhType(.positive)
+        #expect(!viewModel.requestLeave())
+    }
+
+    @Test func submitWhileLeaveDialogOpen_isIgnored() async {
+        let viewModel = makeFilledViewModel()
+        #expect(viewModel.requestLeave())
+
+        #expect(await viewModel.submit() == nil)
+        #expect(repository.savedInfos.isEmpty)
+
+        viewModel.isLeaveDialogOpen = false
+        #expect(await viewModel.submit() == true)
+    }
+
     @Test func submitSucceeds_closesCalendarOpenedWhileSaving() async {
         let viewModel = makeFilledViewModel()
         repository.duringSave = { viewModel.isCalendarOpen = true }
