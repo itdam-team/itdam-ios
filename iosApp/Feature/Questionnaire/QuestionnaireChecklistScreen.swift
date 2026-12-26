@@ -29,12 +29,13 @@ struct QuestionnaireChecklistScreen: View {
     }
 }
 
-/// 화면에 들어올 때마다 항목 상태를 새로 조회
+/// 화면에 들어올 때마다 항목 상태를 새로 조회, [다시 시도]를 누르면 다시 조회
 private struct QuestionnaireChecklistLoader: View {
     let onItemClick: (QuestionnaireItem, Bool) -> Void
     let onBack: () -> Void
     let onFinish: () -> Void
     @State private var viewModel: QuestionnaireChecklistViewModel
+    @State private var attempt = 0
 
     init(
         viewModel: QuestionnaireChecklistViewModel,
@@ -52,11 +53,11 @@ private struct QuestionnaireChecklistLoader: View {
         QuestionnaireChecklistContent(
             state: viewModel.state,
             onItemClick: onItemClick,
-            onRetry: { Task { await viewModel.load() } },
+            onRetry: { attempt += 1 },
             onBack: back,
             onFinish: onFinish
         )
-        .task { await viewModel.load() }
+        .task(id: attempt) { await viewModel.load() }
         .accessibilityAction(.escape, back)
     }
 

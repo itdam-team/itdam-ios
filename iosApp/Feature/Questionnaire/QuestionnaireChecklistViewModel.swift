@@ -37,13 +37,16 @@ final class QuestionnaireChecklistViewModel {
 
     /// 항목 상태 조회, 항목 화면에서 돌아왔을 때도 반영되도록 화면에 들어올 때마다 호출
     ///
-    /// 이미 불러온 목록이 있으면 다시 조회하는 동안 그대로 유지
+    /// 이미 불러온 목록이 있으면 다시 조회하는 동안과 조회에 실패했을 때도 그대로 유지
     func load() async {
         if state.value == nil { state = .loading }
         do {
             let statuses = try await statusLoader.load().toResult([QuestionnaireItem: QuestionnaireItemStatus].self).get()
+            // 화면을 떠나 취소돼도 공유 로직의 조회는 끝까지 진행되므로, 늦게 온 결과가 새 상태를 덮지 않도록 버림
+            guard !Task.isCancelled else { return }
             state = .loaded(QuestionnaireChecklist(items: items, statuses: statuses))
         } catch {
+            guard !Task.isCancelled, state.value == nil else { return }
             state = .failed
         }
     }
