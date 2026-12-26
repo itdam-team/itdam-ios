@@ -77,6 +77,43 @@ struct QuestionnaireChecklistViewModelTests {
         #expect(try #require(viewModel.state.value).status(of: .drugReaction) == .completed)
     }
 
+    @Test func reloadFails_keepsLoadedList() async throws {
+        repository.itemStatuses = StubQuestionnaireRepository.success([.drugReaction: .completed])
+        let viewModel = makeViewModel()
+        await viewModel.load()
+
+        repository.itemStatuses = StubQuestionnaireRepository.networkError
+        await viewModel.load()
+
+        #expect(try #require(viewModel.state.value).status(of: .drugReaction) == .completed)
+    }
+
+    @Test func cancelledLoad_doesNotOverwriteList() async throws {
+        let viewModel = makeViewModel()
+        await viewModel.load()
+
+        repository.itemStatuses = StubQuestionnaireRepository.success([.drugReaction: .completed])
+        await loadCancelledMidway(viewModel)
+
+        #expect(try #require(viewModel.state.value).status(of: .drugReaction) == .unanswered)
+    }
+
+    @Test func cancelledFirstLoadFails_doesNotShowFailure() async {
+        repository.itemStatuses = StubQuestionnaireRepository.networkError
+        let viewModel = makeViewModel()
+
+        await loadCancelledMidway(viewModel)
+
+        #expect(viewModel.state == .loading)
+    }
+
+    /// 조회하는 도중에 화면을 떠난 상황, 조회는 취소되지만 결과는 뒤늦게 도착
+    private func loadCancelledMidway(_ viewModel: QuestionnaireChecklistViewModel) async {
+        let loading = Task { await viewModel.load() }
+        repository.duringLoad = { loading.cancel() }
+        await loading.value
+    }
+
     private func makeViewModel(isAfterSignup: Bool = false) -> QuestionnaireChecklistViewModel {
         QuestionnaireChecklistViewModel(statusLoader: .stub(repository), isAfterSignup: isAfterSignup)
     }
