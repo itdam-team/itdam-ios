@@ -10,7 +10,7 @@ import SwiftUI
 
 /// 01-03 기본 정보 입력, 이름 · 생년월일 · 성별을 채워야 [다음으로]가 켜지고 저장하면 `onSaved` 호출
 ///
-/// 뒤로 버튼 · 왼쪽 끝 밀기 · 화면 읽기의 뒤로 동작은 입력이 있으면 나가기 확인 팝업을 띄우고, 없으면 `onBack` 호출, 저장 중에는 무시
+/// 뒤로 버튼 · 왼쪽 끝 밀기 · 화면 읽기의 뒤로 동작은 저장하지 않은 입력이 있으면 나가기 확인 팝업을 띄우고, 없으면 `onBack` 호출, 저장 중에는 무시
 struct BasicInfoScreen: View {
     let onSaved: () -> Void
     let onBack: () -> Void
@@ -41,7 +41,7 @@ private struct BasicInfoContent: View {
         VStack(spacing: 0) {
             ItdamTopBar(title: BasicInfoText.title, onBack: requestBack)
             ScrollView {
-                BasicInfoForm(viewModel: viewModel)
+                BasicInfoFields(viewModel: viewModel)
                     .padding(ItdamTheme.spacing.xl)
             }
             .overlay(alignment: .bottom) { ItdamToastHost(state: toast) }
@@ -50,12 +50,12 @@ private struct BasicInfoContent: View {
         }
         .background(ItdamTheme.colors.bgSurface)
         .sheet(isPresented: $viewModel.isCalendarOpen) {
-            BirthDateSheet(selectedDate: viewModel.birthDate, today: viewModel.today, onSelect: viewModel.selectBirthDate)
+            BirthDateSheet(selectedDate: viewModel.form.birthDate, today: viewModel.today, onSelect: viewModel.selectBirthDate)
         }
         .itdamDialog(isPresented: $viewModel.isLeaveDialogOpen) {
             ItdamUnsavedChangesDialog(onDismiss: { viewModel.isLeaveDialogOpen = false }, onLeave: leave)
         }
-        .interceptsEdgeSwipeBack(when: viewModel.hasInput || viewModel.isSaving, perform: requestBack)
+        .interceptsEdgeSwipeBack(when: viewModel.hasUnsavedChanges || viewModel.isSaving, perform: requestBack)
         .accessibilityAction(.escape, requestBack)
     }
 
@@ -77,7 +77,7 @@ private struct BasicInfoContent: View {
 }
 
 /// 이름 · 생년월일 · 성별 · 혈액형 입력 칸
-private struct BasicInfoForm: View {
+private struct BasicInfoFields: View {
     @Bindable var viewModel: BasicInfoViewModel
     @FocusState private var isNameFocused: Bool
 
@@ -92,32 +92,37 @@ private struct BasicInfoForm: View {
                 .submitLabel(.done)
                 .autocorrectionDisabled()
             ItdamDateField(
-                value: viewModel.birthDate?.displayText,
+                value: viewModel.form.birthDate?.displayText,
                 placeholder: BasicInfoText.birthDatePlaceholder,
                 label: BasicInfoText.birthDate
             ) {
                 isNameFocused = false
-                viewModel.isCalendarOpen = true
+                viewModel.openCalendar()
             }
             LabeledChips(label: BasicInfoText.gender) {
                 ItdamChoiceGroup(
                     options: Gender.entries,
-                    selected: viewModel.gender,
+                    selected: viewModel.form.gender,
                     label: \.label,
                     onSelect: viewModel.selectGender
                 )
             }
             LabeledChips(label: BasicInfoText.bloodType) {
-                ItdamChoiceGroup(options: RhType.entries, selected: viewModel.rhType, label: \.label, onSelect: viewModel.toggleRhType)
+                ItdamChoiceGroup(options: RhType.entries, selected: viewModel.form.rhType, label: \.label, onSelect: viewModel.toggleRhType)
                 ItdamChoiceGroup(
                     options: AboBloodType.chipOrder,
-                    selected: viewModel.aboBloodType,
+                    selected: viewModel.form.aboBloodType,
                     label: \.label,
                     onSelect: viewModel.toggleAboBloodType
                 )
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        // 입력 칸은 저장 중에 친 글자를 무시해도 화면에 먼저 그리므로, 저장하는 동안 키보드를 닫고 칸을 누를 수 없게 처리
+        .allowsHitTesting(!viewModel.isSaving)
+        .onChange(of: viewModel.isSaving) { _, isSaving in
+            if isSaving { isNameFocused = false }
+        }
     }
 }
 

@@ -47,11 +47,11 @@ struct BasicInfoViewModelTests {
         viewModel.isCalendarOpen = true
 
         viewModel.selectBirthDate(.from(tomorrow(of: viewModel.today)))
-        #expect(viewModel.birthDate == nil)
+        #expect(viewModel.form.birthDate == nil)
         #expect(viewModel.isCalendarOpen)
 
         viewModel.selectBirthDate(viewModel.today)
-        #expect(viewModel.birthDate == viewModel.today)
+        #expect(viewModel.form.birthDate == viewModel.today)
         #expect(!viewModel.isCalendarOpen)
     }
 
@@ -60,13 +60,13 @@ struct BasicInfoViewModelTests {
 
         viewModel.toggleAboBloodType(.o)
         viewModel.toggleRhType(.positive)
-        #expect(viewModel.aboBloodType == .o)
-        #expect(viewModel.rhType == .positive)
+        #expect(viewModel.form.aboBloodType == .o)
+        #expect(viewModel.form.rhType == .positive)
 
         viewModel.toggleAboBloodType(.o)
         viewModel.toggleRhType(.positive)
-        #expect(viewModel.aboBloodType == nil)
-        #expect(viewModel.rhType == nil)
+        #expect(viewModel.form.aboBloodType == nil)
+        #expect(viewModel.form.rhType == nil)
     }
 
     @Test func leaveWithoutInput_doesNotAsk() {
