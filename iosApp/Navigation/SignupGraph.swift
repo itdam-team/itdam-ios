@@ -26,6 +26,7 @@ struct SignupGraph: View {
                 onSaved: { navigator.stack.navigateToQuestionnaireChecklist() },
                 onBack: { navigator.stack.back() }
             )
+        case .questionnaireChecklist: checklistScreen
         default: PlaceholderScreen(route: route, actions: actions)
         }
     }
@@ -39,9 +40,19 @@ struct SignupGraph: View {
         }
     }
 
+    /// 홈이 쌓여 있으면 가입을 마친 뒤 05-01 건강 카드에서 들어온 것이라 시트가 펼쳐진 홈으로 이동
+    private var checklistScreen: some View {
+        let isAfterSignup = navigator.stack.isHomeInStack
+        return QuestionnaireChecklistScreen(
+            isAfterSignup: isAfterSignup,
+            onItemClick: { item, editing in navigator.stack.navigateOrReturn(questionnaireItemRoute(item, editing: editing)) },
+            onBack: { navigator.stack.back() },
+            onFinish: { navigator.navigateToHome(healthCardExpanded: isAfterSignup) }
+        )
+    }
+
     private var actions: [PlaceholderAction] {
         switch route {
-        case .questionnaireChecklist: checklistActions
         case .diagnosedDisease(let editing):
             [PlaceholderAction(ButtonText.goNext, to: .diseaseRecord(editing: editing), condition: Condition.hasDisease)]
                 + finishActions(.diagnosedDisease, editing: editing, condition: Condition.noDisease)
@@ -69,23 +80,8 @@ struct SignupGraph: View {
         }
     }
 
-    /// 홈이 쌓여 있으면 가입을 마친 뒤 05-01 건강 카드에서 들어온 것이라 시트가 펼쳐진 홈으로 이동
-    private var checklistActions: [PlaceholderAction] {
-        let isAfterSignup = navigator.stack.isHomeInStack
-        return questionnaireItems.map { PlaceholderAction($0.text, to: questionnaireItemRoute($0.item, editing: false)) }
-            + questionnaireItems.map {
-                PlaceholderAction($0.text, to: questionnaireItemRoute($0.item, editing: true), condition: Condition.answered)
-            }
-            + [
-                PlaceholderAction(ButtonText.home, to: .home, condition: isAfterSignup ? Condition.fromHealthCard : Condition.duringSignup)
-                {
-                    $0.navigateToHome(healthCardExpanded: isAfterSignup)
-                }
-            ]
-    }
-
     private func stepDoneActions(finished: QuestionnaireItem) -> [PlaceholderAction] {
-        questionnaireItems.filter { $0.item != finished }.map { nextItemAction(ButtonText.continueWriting, $0.item) }
+        QuestionnaireItem.entries.filter { $0 != finished }.map { nextItemAction(ButtonText.continueWriting, $0) }
             + [
                 PlaceholderAction(ButtonText.backToChecklist, to: .questionnaireChecklist) {
                     $0.stack.navigateToQuestionnaireChecklist()
@@ -132,22 +128,9 @@ struct SignupGraph: View {
     }
 }
 
-/// 01-04 문진 체크리스트의 네 항목, 05-01 건강 카드의 미응답 안내에도 사용
-let questionnaireItems: [(item: QuestionnaireItem, text: String)] = [
-    (.diagnosedDisease, ButtonText.diagnosedDisease),
-    (.drugReaction, ButtonText.drugReaction),
-    (.surgeryHospitalization, ButtonText.surgeryHospitalization),
-    (.currentMedication, ButtonText.currentMedication),
-]
-
 private enum ButtonText {
     static let goNext = "다음으로"
     static let skip = "건너뛰기"
-    static let home = "나중에 마저 입력하기 · 홈으로"
-    static let diagnosedDisease = "1. 진단받은 병"
-    static let drugReaction = "2. 약 반응"
-    static let surgeryHospitalization = "3. 수술·입원 경험"
-    static let currentMedication = "4. 지금 먹는 약"
     static let diagnosedYear = "진단 시기"
     static let surgeryYear = "수술 연도"
     static let hospitalizationYear = "입원 연도"
@@ -159,9 +142,6 @@ private enum ButtonText {
 }
 
 private enum Condition {
-    static let answered = "작성 완료 항목을 수정할 때"
-    static let duringSignup = "가입할 때"
-    static let fromHealthCard = "건강 카드에서 들어왔을 때"
     static let hasDisease = "있어요 · 병을 골랐을 때"
     static let noDisease = "없어요"
     static let nextUnanswered = "다음 미응답 항목일 때"

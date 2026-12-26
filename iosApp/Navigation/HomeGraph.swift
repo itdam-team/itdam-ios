@@ -5,6 +5,7 @@
 //  Created by CHOI on 12/23/26.
 //
 
+import SharedLogic
 import SwiftUI
 
 /// 02 홈 묶음의 화면 이동, 홈 아래에는 건강 카드 바와 [+]
@@ -103,9 +104,9 @@ struct HomeGraph: View {
             },
             PlaceholderAction(ButtonText.askInVisit, to: .visitSelect, condition: Condition.noVisitToday),
         ]
-            + questionnaireItems.map {
+            + QuestionnaireItem.entries.map {
                 PlaceholderAction(
-                    ButtonText.completeHealthCard, to: questionnaireItemRoute($0.item, editing: false), condition: Condition.firstUnanswered
+                    ButtonText.completeHealthCard, to: questionnaireItemRoute($0, editing: false), condition: Condition.firstUnanswered
                 )
             }
     }
