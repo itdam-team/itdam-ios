@@ -27,6 +27,12 @@ struct SignupGraph: View {
                 onBack: { navigator.stack.back() }
             )
         case .questionnaireChecklist: checklistScreen
+        case .questionnaireStepDone(let item):
+            QuestionnaireStepDoneScreen(
+                finishedItem: item,
+                onContinue: { navigator.stack.navigateToQuestionnaireItemFromChecklist(questionnaireItemRoute($0, editing: false)) },
+                onBackToChecklist: { navigator.stack.navigateToQuestionnaireChecklist() }
+            )
         default: PlaceholderScreen(route: route, actions: actions)
         }
     }
@@ -75,18 +81,8 @@ struct SignupGraph: View {
                 PlaceholderAction(ButtonText.addMedication, to: .medicationRegister),
                 PlaceholderAction(ButtonText.editMedication, to: .medicationConfirm(editingBundleId: PlaceholderSample.bundleId)),
             ] + finishActions(.currentMedication, editing: editing) + skipActions(to: [])
-        case .questionnaireStepDone(let item): stepDoneActions(finished: item)
         default: []
         }
-    }
-
-    private func stepDoneActions(finished: QuestionnaireItem) -> [PlaceholderAction] {
-        QuestionnaireItem.entries.filter { $0 != finished }.map { nextItemAction(ButtonText.continueWriting, $0) }
-            + [
-                PlaceholderAction(ButtonText.backToChecklist, to: .questionnaireChecklist) {
-                    $0.stack.navigateToQuestionnaireChecklist()
-                }
-            ]
     }
 
     /// 문진 항목을 마친 뒤 이동, 처음 마쳤으면 01-13 단계 완료, 수정이면 01-04 문진 체크리스트
@@ -137,8 +133,6 @@ private enum ButtonText {
     static let deviceYear = "넣은 연도"
     static let addMedication = "약 추가하기"
     static let editMedication = "약 내용 수정"
-    static let continueWriting = "이어서 작성"
-    static let backToChecklist = "체크리스트로 돌아가기"
 }
 
 private enum Condition {
